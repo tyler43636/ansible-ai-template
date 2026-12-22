@@ -122,6 +122,18 @@
           default = pkgs.mkShell {
             name = "ansible-dev";
             packages = with pkgs; [
+              # Put the dev interpreter first so propagated Python binaries
+              # from the Ansible tools don't shadow it on PATH.
+              (python.withPackages (ps: with ps; [
+                requests
+                pytz
+                docker
+                pytest
+                pytest-ansible
+                typing-extensions # Imported by pytest-ansible when pytest loads the plugin.
+                molecule-plugins
+                hvac
+              ]))
               ansible
               ansible-lint
               ansible-language-server
@@ -136,14 +148,6 @@
               marksman
               pyright
               ruff
-              (python.withPackages (ps: with ps; [
-                requests
-                pytz
-                docker
-                pytest-ansible
-                molecule-plugins
-                hvac
-              ]))
               jq
               yq-go
               tree
