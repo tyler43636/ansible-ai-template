@@ -15,7 +15,7 @@
       devShells = forAllSystems (system:
         let
           pkgs = pkgsFor system;
-          ompVersion = "v19.8.8";
+          ompVersion = "v19.8.10";
           ompPlatform =
             if system == "x86_64-linux" then "linux-x64"
             else if system == "aarch64-linux" then "linux-arm64"
@@ -23,10 +23,10 @@
             else if system == "aarch64-darwin" then "darwin-arm64"
             else throw "Unsupported system: ${system}";
           ompHash =
-            if system == "x86_64-linux" then "12v0sl01rf7yxlsiy7wfzglc8nnimliv6smjs2w2rwcx9wf3z9d6"
-            else if system == "aarch64-linux" then "0qwiiv4brapb4h44n0vslykykqbv985xz3h7mvm114d45fz89vba"
-            else if system == "x86_64-darwin" then "1ysyfjbrw7csc0ck6cd34g0cgyydjdc1cgjabmia4g20ssnhgsab"
-            else if system == "aarch64-darwin" then "1bfqqd5klw1jrs5x705523hk9896d1lw7xbdjcrhs8m5nxdpkpqm"
+            if system == "x86_64-linux" then "1v5x7wik0lw9h48z6c65ig9snmfq65szsc04n9lw5h2cbbphhi44"
+            else if system == "aarch64-linux" then "0ysq1b9hgjq8xyvs5l0l6vk8azpjifl7m5xr4srb0imgrgxqcv6r"
+            else if system == "x86_64-darwin" then "0kakzbqry1a5ca676w3mgxyr8f4j9k20nwr48zhr6cg026gx8yrg"
+            else if system == "aarch64-darwin" then "064r0fgrcqdhlgwm6rd4pq6wjnbxb60l6l5nhirhd55x5v4xbyfi"
             else "";
           oh-my-pi = pkgs.stdenv.mkDerivation {
             pname = "oh-my-pi";
